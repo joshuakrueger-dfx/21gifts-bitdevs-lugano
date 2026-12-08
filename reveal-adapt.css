@@ -4,6 +4,10 @@ html, body {
   background: #0a090c;
 }
 
+.reveal-viewport {
+  background-color: #0a090c;
+}
+
 .reveal .slides {
   text-align: left;
 }
