@@ -6,6 +6,14 @@ A talk by 21.gifts at BitDevs Switzerland, Socratic Seminar Lugano 5, 9 Dec 2026
 
 https://joshuakrueger-dfx.github.io/21gifts-bitdevs-lugano/
 
+## Pay demo
+
+The simulated 1-cent checkout is available at:
+
+https://joshuakrueger-dfx.github.io/21gifts-bitdevs-lugano/pay/
+
+`pay/static-qr.svg` is the no-JavaScript and network-failure fallback.
+
 ## Controls
 
 - Use the arrow keys or space bar to move between slides.
@@ -20,7 +28,10 @@ https://joshuakrueger-dfx.github.io/21gifts-bitdevs-lugano/
 - `deck.css` defines the presentation design.
 - `reveal-adapt.css` adapts the design to reveal.js.
 - `init.js` configures reveal.js.
+- `pay/` contains the simulated Lightning checkout and its static QR fallback.
+- `scripts/make-static-qr.mjs` regenerates the static LNURL QR fallback.
 - `vendor/reveal/` contains the vendored reveal.js runtime and license.
+- `vendor/qrcode-generator/` contains Kazuhiko Arase's QR Code Generator (MIT).
 - `img/` contains the presentation screenshots.
 
 ## License

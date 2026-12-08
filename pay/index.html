@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay CHF 0.01 · 21.gifts demo shop</title>
+<meta name="description" content="A simulated OpenCryptoPay checkout that pays a real 1-cent Lightning invoice to joshua@21.gifts.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://21.gifts https://mempool.space; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="pay.css">
+<script src="../vendor/qrcode-generator/qrcode.js" defer></script>
+<script src="pay.js" defer></script>
+</head>
+<body>
+<main class="checkout">
+<header class="shop-heading">
+<p class="shop-name">21.gifts demo shop</p>
+<p class="kicker">Lightning checkout</p>
+</header>
+
+<section class="payment-card" aria-labelledby="amount-heading">
+<h1 id="amount-heading">CHF 0.01</h1>
+<p class="conversion">≈ ₿<span id="sat-amount">25</span> · paid to <strong>joshua@21.gifts</strong></p>
+
+<div id="qr-field" class="qr-field" aria-live="polite" aria-busy="true">
+<img id="static-qr" src="static-qr.svg" width="320" height="320" alt="LNURL QR code for joshua@21.gifts">
+</div>
+
+<p id="fallback-message" class="fallback-message">Scan and enter ₿25 (CHF 0.01) in your wallet</p>
+
+<div class="invoice-block">
+<span class="field-label">Lightning invoice</span>
+<div class="invoice-row">
+<code id="invoice-text">Loading a fresh invoice…</code>
+<button id="copy-button" class="secondary-button" type="button" disabled>Copy</button>
+</div>
+<p id="error-message" class="error-message" role="alert" hidden></p>
+</div>
+
+<div class="checkout-actions">
+<p id="expiry" class="expiry">Invoice expires in --:--</p>
+<button id="new-invoice" class="primary-button" type="button">New invoice</button>
+</div>
+
+<noscript><p class="noscript-message">JavaScript is off. Scan the static QR and enter ₿25 in your wallet.</p></noscript>
+</section>
+
+<p class="demo-note">Demo checkout. The QR pays a real 1-cent Lightning invoice to joshua@21.gifts.</p>
+</main>
+</body>
+</html>
