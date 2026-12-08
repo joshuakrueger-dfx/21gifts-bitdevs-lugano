@@ -1,0 +1,45 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0a090c;
+}
+
+.reveal-viewport {
+  background-color: #0a090c;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides > section {
+  box-sizing: border-box;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.reveal .slides > section.present {
+  display: flex;
+}
+
+.reveal .slides > section,
+.reveal .slides > section * {
+  box-sizing: border-box;
+}
+
+:where(.reveal .slides h1, .reveal .slides h2, .reveal .slides h3, .reveal .slides p) {
+  margin: 0;
+}
+
+.reveal .slides img {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  display: block;
+}
+
+.reveal .controls,
+.reveal .progress {
+  color: #f7931a;
+}

@@ -1,0 +1,94 @@
+/* 21.gifts look: ink #0a090c, card #121116, Bitcoin orange #f7931a (app globals.css), Outfit text, Source Code Pro for labels only */
+section {
+  --ink: #0a090c;
+  --card: #121116;
+  --card-2: #1a191e;
+  --orange: #f7931a;
+  --text-high: #f7f5f2;
+  --text-muted: #a3a3a3;
+  --line: rgba(255, 255, 255, 0.12);
+  padding: 128px;
+  background: var(--card);
+  color: var(--text-high);
+  font-family: 'Outfit', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.deep { background: var(--ink); }
+section.accent { background: #f7931a; color: var(--ink); }
+
+.eyebrow {
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 32px;
+}
+section.accent .eyebrow { color: var(--ink); }
+
+h1 { font-size: 120px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+h2 { font-size: 64px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 56px; }
+.statement { font-size: 88px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; max-width: 1500px; }
+.statement-md { font-size: 64px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; max-width: 1560px; }
+.lead { font-size: 32px; line-height: 1.4; color: var(--text-muted); max-width: 1300px; margin-top: 40px; }
+.lead b { color: var(--text-high); }
+.spacer { flex: 1; }
+
+/* cover */
+.byline { display: flex; align-items: center; gap: 32px; }
+.byline .who { font-size: 32px; color: var(--text-muted); }
+.byline .who b { color: var(--orange); font-weight: 600; }
+
+/* step grid (passkey slide) */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.step { background: var(--card-2); border: 2px solid var(--line); border-radius: 16px; padding: 32px 28px; }
+.step.key { border-color: var(--orange); }
+.step .num { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 24px; color: var(--orange); margin-bottom: 12px; }
+.step .name { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+.step .detail { font-size: 24px; line-height: 1.4; color: var(--text-muted); }
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.card { background: var(--card-2); border: 2px solid var(--line); border-radius: 16px; padding: 40px; }
+.card.key { border-color: var(--orange); }
+.card .num { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 24px; color: var(--orange); margin-bottom: 16px; }
+.card .name { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+.card .text { font-size: 28px; line-height: 1.35; color: var(--text-muted); }
+.never { margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--orange); font-size: 32px; line-height: 1.4; }
+.never b { color: var(--orange); }
+
+/* recovery slide: split diagram left, phones right */
+.split { display: flex; gap: 64px; flex: 1; }
+.split .left { flex: 1; display: flex; flex-direction: column; }
+.split .phones { display: flex; gap: 32px; align-items: flex-start; }
+.phone { display: flex; flex-direction: column; gap: 16px; }
+.phone img { width: 300px; height: 520px; object-fit: cover; object-position: top; border-radius: 24px; border: 2px solid var(--line); background: #ffffff; }
+.phone .cap { font-size: 24px; color: var(--text-muted); }
+.source-box { background: var(--card-2); border: 2px solid var(--orange); border-radius: 16px; padding: 28px 32px; font-size: 32px; font-weight: 600; }
+.source-box .detail { font-size: 24px; font-weight: 400; color: var(--text-muted); margin-top: 8px; }
+.down { display: flex; justify-content: center; padding: 16px 0; }
+.shares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.share { background: var(--card-2); border: 2px solid var(--line); border-radius: 16px; padding: 24px; }
+.share .num { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 24px; color: var(--orange); margin-bottom: 8px; }
+.share .name { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.share .detail { font-size: 24px; line-height: 1.35; color: var(--text-muted); }
+.result { margin-top: 32px; font-size: 28px; line-height: 1.4; }
+.result b { color: var(--orange); }
+
+.footnote { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 24px; }
+
+/* motion: finished look is the plain rule */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+h1, .statement, .statement-md { animation: rise 600ms ease-out both; }
+.lead, .byline { animation: rise 600ms ease-out 250ms both; }
+.step, .card, .share, .phone { animation: rise 500ms ease-out both; }
+.step:nth-child(2), .card:nth-child(2), .share:nth-child(2), .phone:nth-child(2) { animation-delay: 100ms; }
+.step:nth-child(3), .card:nth-child(3), .share:nth-child(3) { animation-delay: 200ms; }
+.step:nth-child(4) { animation-delay: 300ms; }
+.step:nth-child(5) { animation-delay: 400ms; }
+
+/* statement slides: content centred vertically */
+section.center { justify-content: center; }
+section.accent .lead { color: var(--ink); }
