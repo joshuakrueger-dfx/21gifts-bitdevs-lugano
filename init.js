@@ -10,5 +10,6 @@ Reveal.initialize({
   hash: true,
   controls: true,
   progress: true,
-  slideNumber: false
+  slideNumber: false,
+  scrollActivationWidth: 0
 });
