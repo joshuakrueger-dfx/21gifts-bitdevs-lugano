@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21.gifts · Passkey and social recovery · BitDevs Lugano</title>
+<meta name="description" content="A six-slide talk about passkey-based Bitcoin wallets and social recovery at 21.gifts.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400&display=swap">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="reveal-adapt.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="cover" class="deep">
+<p class="eyebrow">BitDevs Switzerland · Socratic Seminar Lugano 5 · 9 Dec 2026</p>
+<h1>Passkey and social recovery</h1>
+<p class="lead">Bitcoin wallets you don’t have to remember.</p>
+<div class="spacer"></div>
+<div class="byline">
+<p class="who">Joshua Krüger · <b>21.gifts</b> · open source (MIT), non-profit</p>
+</div>
+</section>
+
+<section id="platform">
+<p class="eyebrow">What 21.gifts is</p>
+<h2>Help that goes from person to person</h2>
+<div class="cards">
+<div class="card"><p class="num">01 · ask</p><p class="name">Ask for help</p><p class="text">Sign in with a passkey and post in the forum what you need.</p></div>
+<div class="card key"><p class="num">02 · give</p><p class="name">Give directly</p><p class="text">Donors pay straight to that person’s Lightning address. No account needed, no cut, no fee.</p></div>
+<div class="card"><p class="num">03 · spend</p><p class="name">Spend locally</p><p class="text">Shops that accept Bitcoin through 21.gifts are on a public map.</p></div>
+</div>
+<p class="lead">The people it is built for often have a phone, but no safe and no bank deposit box.</p>
+</section>
+
+<section id="passkey">
+<p class="eyebrow">Step one · the passkey</p>
+<h2>Face ID on top, 12 normal words underneath</h2>
+<div class="steps">
+<div class="step"><p class="num">01</p><p class="name">Passkey</p><p class="detail">Face ID or fingerprint, synced by iCloud or Google</p></div>
+<div class="step"><p class="num">02</p><p class="name">PRF output</p><p class="detail">released only to the 21.gifts domain</p></div>
+<div class="step"><p class="num">03</p><p class="name">HKDF</p><p class="detail">SHA-256, 128 bits of entropy</p></div>
+<div class="step key"><p class="num">04</p><p class="name">12 words</p><p class="detail">BIP-39, made on the phone, never typed</p></div>
+<div class="step"><p class="num">05</p><p class="name">Wallet</p><p class="detail">Lightning (Breez Spark), name@21.gifts</p></div>
+</div>
+<p class="never"><b>Nothing to remember:</b> no password, no paper at sign-up. The 21.gifts server never receives the 12 words.</p>
+</section>
+
+<section id="recovery">
+<p class="eyebrow">Step two · social recovery</p>
+<h2>Lost the passkey? Two friends bring it back</h2>
+<div class="split">
+<div class="left">
+<div class="source-box">Your 12 words, split into three parts<p class="detail">SLIP-39 · any two parts rebuild them, one part shows nothing</p></div>
+<div class="down"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path fill="#f7931a" d="M12 0h16v24h12L20 48 0 24h12z"/></svg></div>
+<div class="shares">
+<div class="share"><p class="num">part 1</p><p class="name">Friend one</p><p class="detail">scans a QR code, keeps it encrypted in their own app</p></div>
+<div class="share"><p class="num">part 2</p><p class="name">Friend two</p><p class="detail">the same, on a second phone and account</p></div>
+<div class="share"><p class="num">part 3</p><p class="name">21.gifts</p><p class="detail">encrypted backup, never handed out</p></div>
+</div>
+<p class="result"><b>New phone:</b> scan both friends’ codes. Same account, same Lightning address, the balance moves to the new wallet.</p>
+</div>
+<div class="phones">
+<div class="phone"><img src="img/secure-my-account.png" width="300" height="520" alt="21.gifts screen Secure my account: choose two people you trust"><p class="cap">Setting it up</p></div>
+<div class="phone"><img src="img/recover-your-account.png" width="300" height="520" alt="21.gifts screen Recover your account: scan two codes or type 12 words"><p class="cap">Getting it back</p></div>
+</div>
+</div>
+</section>
+
+<section id="why" class="deep center">
+<p class="eyebrow">Why this matters</p>
+<p class="statement">Trust between people becomes the lock.</p>
+<p class="lead">A safe-deposit box for people who don’t have one. <b>The price:</b> both friends together can take over your account at once, with no waiting period. The app says so before you choose them.</p>
+</section>
+
+<section id="ask" class="accent">
+<p class="eyebrow">Question to the room</p>
+<p class="statement-md">For someone without a safe: are two friends and a synced passkey safer than twelve words on paper?</p>
+<p class="lead">And would you add a waiting period, even if recovery then takes days?</p>
+<div class="spacer"></div>
+<p class="footnote">Open source, MIT, non-profit · github.com/21gifts · api · app</p>
+</section>
+</div>
+</div>
+<script src="vendor/reveal/reveal.js"></script>
+<script src="init.js"></script>
+</body>
+</html>
