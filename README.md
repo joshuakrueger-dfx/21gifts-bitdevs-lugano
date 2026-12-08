@@ -4,7 +4,7 @@ A talk by 21.gifts at BitDevs Switzerland, Socratic Seminar Lugano 5, 9 Dec 2026
 
 ## View
 
-https://joshuakrueger-dfx.github.io/21gifts-lugano-pitch/
+https://joshuakrueger-dfx.github.io/21gifts-bitdevs-lugano/
 
 ## Controls
 
